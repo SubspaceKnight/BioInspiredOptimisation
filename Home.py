@@ -17,6 +17,7 @@ st.set_page_config(
 ROOT = Path(__file__).resolve().parent
 HC_PAGE = "pages/1_Exercise_01_Hill_Climbing.py"
 GA_PAGE = "pages/2_Exercise_02_Genetic_Algorithms.py"
+SA_PAGE = "pages/3_Exercise_03_Simulated_Annealing.py"
 
 st.title("🧬 Bio-Inspired Optimisation")
 st.caption("FH JOANNEUM · Data Science & Artificial Intelligence · Winter Term 2026/27")
@@ -30,8 +31,8 @@ Each exercise includes **Introduction, Methods, Results, and Discussion**.
 )
 
 metric_a, metric_b, metric_c = st.columns(3)
-metric_a.metric("Exercises", "2")
-metric_b.metric("Optimisation approaches", "Local + Evolutionary")
+metric_a.metric("Exercises", "3")
+metric_b.metric("Optimisation approaches", "HC · GA · SA")
 metric_c.metric("Hill Climbing benchmarks", str(len(BENCHMARKS)))
 
 st.divider()
@@ -79,19 +80,35 @@ with right:
         else:
             st.warning("Exercise 02 page not found in the pages/ folder.")
 
+with st.container(border=True):
+    st.subheader("🗺️ Exercise 03 · Simulated Annealing")
+    st.caption("Single-solution search · Travelling Salesman Problem")
+    st.markdown(
+        """**Goal:** Find a short round trip through Austrian cities.
+
+- **Algorithm:** Simulated Annealing with inversion mutation
+- **Main idea:** Sometimes accept a worse route to escape local minima
+- **Parameters:** Initial temperature, cooling factor, iterations, seed
+- **Results:** Distance convergence and route replay on a map
+"""
+    )
+    if (ROOT / SA_PAGE).is_file():
+        st.page_link(SA_PAGE, label="Open Exercise 03", icon="➡️", use_container_width=True)
+    else:
+        st.warning("Exercise 03 page not found in the pages/ folder.")
+
 st.divider()
 st.subheader("How the exercises differ")
 st.markdown(
     """
-| | Hill Climbing | Genetic Algorithm |
-|---|---|---|
-| **Solutions at a time** | One current candidate | A population of candidates |
-| **New candidates** | Random neighbour | Crossover and mutation |
-| **Search guidance** | Improvement and optional momentum | Parent and survivor selection |
-| **Main challenge** | Local minima and step-size choice | Diversity versus convergence |
-| **Typical output** | Best coordinates and objective value | Best reconstructed image and MSE |
+| | Hill Climbing | Genetic Algorithm | Simulated Annealing |
+|---|---|---|---|
+| **Solutions at a time** | One | Population | One |
+| **New candidates** | Random neighbor | Crossover + mutation | Inversion neighbor |
+| **Accept worse solutions?** | No | Sometimes in population | Yes, probabilistically |
+| **Problem** | Continuous functions | Grayscale image | TSP city route |
 
-Both approaches are **stochastic, derivative-free** and evaluated using objective function values.
+All three methods are stochastic and derivative-free.
 """
 )
 
@@ -111,7 +128,6 @@ with st.expander("Hill Climbing benchmark functions"):
     st.dataframe(rows, hide_index=True, use_container_width=True)
 
 st.info(
-    "**Recommended next step:** Open **Exercise 02** to test how population size, "
-    "mutation, and crossover affect the image reconstruction. "
-    "Start at 16 × 16 pixels before increasing the resolution."
+    "**Exercise 03:** Start with 5–6 cities. Use the lecturer's `routes.zip` "
+    "for road distances; otherwise, the page runs a labeled straight-line demo."
 )
