@@ -155,7 +155,11 @@ def pheromone_route_map(
         lons.append(lon)
         lats.append(lat)
         labels.append(f"{pos}. {city}" if overlay_tour is not None else city)
-        hover_texts.append(f"{city} (start & finish)" if is_start else f"{pos}. {city}")
+        hover_texts.append(
+            f"{city} (start & finish)"
+            if is_start
+            else (f"{pos}. {city}" if overlay_tour is not None else city)
+        )
         sizes.append(14 if is_start else 10)
         colors.append("#DC2626" if is_start else "#0F172A")
 
